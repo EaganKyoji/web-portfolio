@@ -1,0 +1,181 @@
+:root {
+  --bg-washi: #e4d8c8;
+  --bg-taupe: #b09781;
+  --bg-sumi: #2f1c0b;
+  --bg-sumi-deep: #221509;
+  --ink-primary: #1d150e;
+  --ink-secondary: #3b2d22;
+  --ink-muted: #5e4c3e;
+  --card-surface: #a7927e;
+  --card-border: #6d4f3b;
+  --tile-paper: #efe6dc;
+  --nav-pill: #ddd3c6;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Fraunces Variable', Georgia, serif;
+  --font-jp: 'Zen Old Mincho', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-washi);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle washi paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: radial-gradient(#2f1c0b 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+}
+
+/* ===========================
+   CONTACT SECTION (SUMI DARK)
+   =========================== */
+.contact-section {
+  position: relative;
+  background: var(--bg-sumi);
+  color: var(--bg-washi);
+  padding: 96px 8vw 64px;
+  border-top: 1px solid rgba(227, 217, 205, 0.14);
+  z-index: 15;
+}
+
+.contact-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.contact-header {
+  margin-bottom: 48px;
+  border-bottom: 1px solid rgba(227, 217, 205, 0.16);
+  padding-bottom: 28px;
+}
+
+.contact-jp-kicker {
+  font-family: var(--font-jp);
+  font-size: 0.92rem;
+  letter-spacing: 0.34em;
+  color: #b79c84;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.contact-title {
+  font-family: 'Protest Revolution', cursive;
+  font-weight: 400;
+  font-size: clamp(2.8rem, 4.5vw, 3.6rem);
+  color: var(--bg-washi);
+  margin-bottom: 12px;
+}
+
+.contact-subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbbba9;
+  max-width: 560px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-item-label {
+  font-family: var(--font-jp);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9f856e;
+  margin-bottom: 4px;
+}
+
+.contact-item-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--bg-washi);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contact-item-value:hover {
+  color: #d6b698;
+}
+
+.contact-socials-box {
+  background: var(--bg-sumi-deep);
+  border: 1px solid rgba(227, 217, 205, 0.16);
+  padding: 28px;
+  border-radius: 6px;
+}
+
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.contact-social-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid rgba(227, 217, 205, 0.12);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--bg-washi);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-social-row:hover {
+  background: rgba(227, 217, 205, 0.08);
+  border-color: rgba(227, 217, 205, 0.35);
+}
+
+.contact-footer-bar {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(227, 217, 205, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #9f856e;
+}
+
+@media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } }
